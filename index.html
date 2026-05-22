@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CPU Pulse</title>
+    <style>
+        body { font-family: sans-serif; background: #1e1e1e; color: white; text-align: center; }
+        .gauge { font-size: 3rem; margin-top: 20px; color: #00ff88; }
+    </style>
+</head>
+<body>
+    <h1>CPU Usage</h1>
+    <div id="cpu-usage" class="gauge">0%</div>
+
+    <script>
+        const os = require('os-utils');
+        const display = document.getElementById('cpu-usage');
+
+        setInterval(() => {
+            os.cpuUsage((v) => {
+                display.innerText = (v * 100).toFixed(2) + '%';
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
